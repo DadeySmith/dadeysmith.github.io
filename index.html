@@ -1,583 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dadey 的个人主页，记录兴趣、项目与日常思考。">
-    <title>Dadey | 个人主页</title>
-
-    <style>
-        :root {
-            --bg: #0d1117;
-            --surface: #161b22;
-            --border: #30363d;
-            --text: #e6edf3;
-            --muted: #8b949e;
-            --accent: #58a6ff;
-            --green: #3fb950;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
-            line-height: 1.7;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            color: #a5d1ff;
-        }
-
-        .container {
-            width: min(1100px, 92%);
-            margin: auto;
-        }
-
-        /* 顶部导航 */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: rgba(13, 17, 23, 0.95);
-            border-bottom: 1px solid var(--border);
-            backdrop-filter: blur(12px);
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 68px;
-            gap: 20px;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            color: var(--text);
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-        }
-
-        .nav-links a {
-            color: var(--muted);
-            font-size: 14px;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        /* 首页横幅 */
-        .hero {
-            position: relative;
-            overflow: hidden;
-            padding: 95px 0 80px;
-            background:
-                radial-gradient(ellipse at 85% 20%,
-                    #18365c 0%, transparent 50%),
-                radial-gradient(ellipse at 10% 100%,
-                    #172c36 0%, transparent 45%);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .hero-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-        }
-
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 14px;
-            border: 1px solid #2a6541;
-            border-radius: 30px;
-            background: #12281d;
-            color: #7ee2a0;
-            font-size: 13px;
-        }
-
-        .status::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 10px var(--green);
-        }
-
-        h1 {
-            margin: 18px 0 12px;
-            font-size: clamp(42px, 7vw, 76px);
-            line-height: 1.15;
-            letter-spacing: -2px;
-        }
-
-        .gradient {
-            background: linear-gradient(110deg, #58a6ff, #b392f0);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .intro {
-            max-width: 600px;
-            color: var(--muted);
-            font-size: 17px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 28px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 10px 22px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--text);
-            background: var(--surface);
-            font-weight: 600;
-            transition: transform 0.2s, background 0.2s;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            background: #252e3a;
-        }
-
-        .btn-primary {
-            background: #238636;
-            border-color: #2ea043;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #2ea043;
-            color: white;
-        }
-
-        .avatar {
-            flex-shrink: 0;
-            width: 155px;
-            height: 155px;
-            display: grid;
-            place-items: center;
-            border: 1px solid #58a6ff66;
-            border-radius: 32px;
-            background: linear-gradient(145deg, #1f4068, #342453);
-            box-shadow: 0 0 50px #58a6ff22;
-            font-size: 76px;
-            font-weight: 800;
-            color: #c9e2ff;
-            transform: rotate(6deg);
-        }
-
-        /* 内容区域 */
-        main {
-            padding: 40px 0 60px;
-        }
-
-        section {
-            margin-bottom: 45px;
-            scroll-margin-top: 90px;
-        }
-
-        .section-heading {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-            font-size: 24px;
-        }
-
-        .section-heading::before {
-            content: "";
-            width: 4px;
-            height: 24px;
-            border-radius: 4px;
-            background: var(--accent);
-        }
-
-        .panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 24px;
-        }
-
-        .panel p {
-            color: var(--muted);
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 16px;
-        }
-
-        .tag {
-            padding: 4px 12px;
-            border-radius: 20px;
-            background: #212d40;
-            color: #9ecbff;
-            font-size: 13px;
-        }
-
-        /* 项目卡片 */
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .project-card {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            padding: 22px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-        }
-
-        .project-icon {
-            font-size: 30px;
-        }
-
-        .project-card h3 {
-            font-size: 19px;
-        }
-
-        .project-card p {
-            flex: 1;
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .project-card a {
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        /* 动态时间线 */
-        .timeline {
-            border-left: 2px solid var(--border);
-            margin-left: 8px;
-            padding-left: 25px;
-        }
-
-        .entry {
-            position: relative;
-            padding: 0 0 25px;
-        }
-
-        .entry:last-child {
-            padding-bottom: 0;
-        }
-
-        .entry::before {
-            content: "";
-            position: absolute;
-            left: -32px;
-            top: 7px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--accent);
-            border: 2px solid var(--bg);
-        }
-
-        .entry time {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .entry h3 {
-            font-size: 17px;
-            margin: 3px 0;
-        }
-
-        .entry p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* 页脚 */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 24px 0;
-            text-align: center;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        #back-top {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            width: 42px;
-            height: 42px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--surface);
-            color: var(--text);
-            cursor: pointer;
-            font-size: 20px;
-            display: none;
-        }
-
-        /* 手机端适配 */
-        @media (max-width: 700px) {
-            nav {
-                flex-direction: column;
-                justify-content: center;
-                padding: 12px 0;
-                gap: 6px;
-            }
-
-            .nav-links {
-                justify-content: center;
-                gap: 14px;
-            }
-
-            .hero {
-                padding: 50px 0;
-            }
-
-            .hero-content {
-                flex-direction: column-reverse;
-                align-items: flex-start;
-                gap: 22px;
-            }
-
-            .avatar {
-                width: 85px;
-                height: 85px;
-                font-size: 42px;
-                border-radius: 20px;
-            }
-
-            .projects {
-                grid-template-columns: 1fr;
-            }
-
-            section {
-                scroll-margin-top: 115px;
-            }
-        }
-
-        @media (min-width: 701px) and (max-width: 900px) {
-            .projects {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOS团官方网站</title>
+  <meta name="description" content="SOS团官方网站仿制页面">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+    body {
+      font-family: "MS PGothic", "ＭＳ Ｐゴシック", "Microsoft YaHei", "SimSun", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .page {
+      width: 800px;
+      max-width: 100%;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 8px 30px;
+      text-align: center;
+    }
+    .visitor { padding: 22px 0 12px; }
+    .counter {
+      display: inline-block;
+      min-width: 58px;
+      padding: 0 5px;
+      background: #000;
+      color: #fff;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .site-title {
+      margin: 12px auto 8px;
+      color: #111;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      font-weight: normal;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+    .title-sub { margin: 0 auto 20px; font-size: 11px; letter-spacing: 3px; }
+    .emblem {
+      display: block;
+      width: 170px;
+      height: auto;
+      margin: 0 auto 16px;
+    }
+    .entry { margin: 4px 0 15px; font-size: 25px; }
+    .mail { padding: 8px 0 20px; }
+    .mail a { color: #00e; text-decoration: underline; }
+    .mail-mark { display: inline-block; margin-left: 5px; font-size: 25px; line-height: 1; vertical-align: -4px; }
+    .schedule { padding: 8px 0 15px; }
+    .schedule-title { margin-bottom: 8px; font-size: 17px; }
+    .events { margin: 0 auto 12px; }
+    .events p { margin: 5px 0; }
+    .note { margin: 18px 0; font-size: 12px; }
+    hr { width: 90%; border: 0; border-top: 1px solid #999; margin: 18px auto; }
+    .footer { margin-top: 18px; font-size: 11px; color: #333; }
+    a { color: #00e; }
+    @media (max-width: 600px) {
+      .page { padding-left: 10px; padding-right: 10px; }
+      .site-title { font-size: 29px; }
+    }
+  </style>
 </head>
-
 <body>
+  <main class="page">
+    <div class="visitor">你是第 <span class="counter" id="visitor-count">002985</span> 位访客。</div>
 
     <header>
-        <nav class="container">
-            <a class="logo" href="#home">DADEY.</a>
-            <div class="nav-links">
-                <a href="#home">首页</a>
-                <a href="#about">关于我</a>
-                <a href="#projects">项目</a>
-                <a href="#updates">动态</a>
-                <a href="#links">链接</a>
-            </div>
-        </nav>
+      <h1 class="site-title">SOS Dan web site（呆迪）</h1>
+      <p class="title-sub">SOS 团官方网站</p>
     </header>
 
-    <div class="hero" id="home">
-        <div class="container hero-content">
-            <div>
-                <span class="status">网站运行中</span>
-                <h1>Hello, I'm <span class="gradient">Dadey</span></h1>
-                <p class="intro">
-                    欢迎来到我的个人空间。
-                    这里存放我的作品、兴趣、学习记录，
-                    以及一些值得留下来的想法。
-                </p>
-                <div class="hero-buttons">
-                    <a class="btn btn-primary" href="#projects">浏览项目</a>
-                    <a class="btn" href="#about">了解更多</a>
-                </div>
-            </div>
-            <div class="avatar" aria-label="Dadey 的标志">D</div>
-        </div>
+    <img class="emblem" src="https://www.haruhi.tv/img/zozlogo.jpg"
+         alt="SOS团团徽" width="170">
+
+    <div class="entry">入口</div>
+
+    <div class="mail">
+      邮件请由此发送 →
+      <a href="mailto:" aria-label="发送邮件">发送邮件<span class="mail-mark" aria-hidden="true">✉</span></a>
     </div>
 
-    <main class="container">
+    <section class="schedule">
+      <div class="schedule-title">活动预告</div>
+      <div class="events">
+        <p>欢迎来到 SOS 团官方网站！</p>
+      </div>
+    </section>
 
-        <section id="about">
-            <h2 class="section-heading">关于我</h2>
-            <div class="panel">
-                <p>
-                    我是一名对计算机、历史、音乐和文学感兴趣的学生。
-                    喜欢探索新知识，也喜欢通过编程、写作和音乐
-                    将自己的想法变成实际作品。
-                </p>
-                <div class="tags">
-                    <span class="tag">计算机</span>
-                    <span class="tag">历史</span>
-                    <span class="tag">音乐</span>
-                    <span class="tag">文学</span>
-                    <span class="tag">游戏</span>
-                    <span class="tag">编程</span>
-                </div>
-            </div>
-        </section>
+    <p class="note">
+      本网站建议使用分辨率为 1024×768 像素以上的浏览器，以获得舒适的浏览体验。<br>
+      建议将文字大小设置为“小”。
+    </p>
+    <hr>
 
-        <section id="projects">
-            <h2 class="section-heading">项目与作品</h2>
-            <div class="projects">
-
-                <article class="project-card">
-                    <div class="project-icon">💻</div>
-                    <h3>个人网站</h3>
-                    <p>
-                        使用 HTML、CSS 和 JavaScript 构建的个人主页，
-                        通过 GitHub Pages 免费托管。
-                    </p>
-                    <a href="https://github.com/DadeySmith/dadey.github.io"
-                       target="_blank" rel="noopener noreferrer">
-                        查看源代码 ↗
-                    </a>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-icon">🎼</div>
-                    <h3>音乐创作</h3>
-                    <p>
-                        记录原创旋律、歌曲编曲、MIDI 文件
-                        以及音乐制作过程中的实验。
-                    </p>
-                    <span class="tag">持续更新</span>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-icon">📚</div>
-                    <h3>历史与文学</h3>
-                    <p>
-                        整理历史资料、读书笔记、诗歌和个人文章，
-                        保存阅读与思考的成果。
-                    </p>
-                    <span class="tag">持续更新</span>
-                </article>
-
-            </div>
-        </section>
-
-        <section id="updates">
-            <h2 class="section-heading">最近动态</h2>
-            <div class="panel">
-                <div class="timeline">
-                    <article class="entry">
-                        <time>2026-12-22</time>
-                        <h3>个人主页上线</h3>
-                        <p>完成网站的初始搭建，开始整理个人项目。</p>
-                    </article>
-
-                    <article class="entry">
-                        <time>2026-12-20</time>
-                        <h3>音乐编曲实验</h3>
-                        <p>尝试新的旋律与编曲方式。</p>
-                    </article>
-
-                    <article class="entry">
-                        <time>2026-12-05</time>
-                        <h3>开始整理读书笔记</h3>
-                        <p>记录历史研究与文学阅读中的思考。</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="links">
-            <h2 class="section-heading">相关链接</h2>
-            <div class="panel">
-                <div class="tags">
-                    <a class="btn"
-                       href="https://github.com/DadeySmith"
-                       target="_blank" rel="noopener noreferrer">
-                        GitHub 主页 ↗
-                    </a>
-                    <a class="btn"
-                       href="https://github.com/DadeySmith/dadey.github.io"
-                       target="_blank" rel="noopener noreferrer">
-                        网站仓库 ↗
-                    </a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>© <span id="year"></span> Dadey</p>
-        <p>Built with HTML, CSS & JavaScript · GitHub Pages</p>
+    <footer class="footer">
+      <div>本页面为个人制作的非官方仿制页面。</div>
     </footer>
+  </main>
 
-    <button id="back-top" aria-label="返回顶部" title="返回顶部">
-        ↑
-    </button>
-
-    <script>
-        // 自动更新页脚年份
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
-
-        // 滚动后显示返回顶部按钮
-        const backTop = document.getElementById("back-top");
-
-        window.addEventListener("scroll", () => {
-            backTop.style.display =
-                window.scrollY > 300 ? "block" : "none";
-        });
-
-        backTop.addEventListener("click", () => {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        });
-    </script>
-
+  <script>
+    // 本地演示计数器：只记录当前浏览器，不代表网站真实总访问量。
+    (function () {
+      var key = 'sosdan_local_visit_count';
+      var count;
+      try {
+        count = Number(localStorage.getItem(key));
+        if (!Number.isFinite(count) || count < 0) count = 2985;
+        count += 1;
+        localStorage.setItem(key, String(count));
+      } catch (e) {
+        count = 2986;
+      }
+      var el = document.getElementById('visitor-count');
+      if (el) el.textContent = String(count).padStart(6, '0');
+    })();
+  </script>
 </body>
 </html>
